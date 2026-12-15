@@ -1,0 +1,6 @@
+{
+  "name": "Love Letter Arcade",
+  "description": "A playable retro 8-bit arcade love letter and promposal mini-game collection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

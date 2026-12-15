@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "GlobalConfig": {
+      "title": "GlobalConfig",
+      "description": "Developer-managed global game phrases, Finale letter text, links, QR images, and Telegram notification target synced to all players.",
+      "type": "object",
+      "properties": {
+        "game1FullLine": { "type": "string", "maxLength": 200 },
+        "game2LoreHint": { "type": "string", "maxLength": 300 },
+        "game3ClueWords": { "type": "array" },
+        "game3ClueDescs": { "type": "array" },
+        "game3EndHint": { "type": "string", "maxLength": 200 },
+        "game5Bottom": { "type": "string", "maxLength": 60 },
+        "game5Middle": { "type": "string", "maxLength": 60 },
+        "game5Top": { "type": "string", "maxLength": 60 },
+        "finalePromptQuestion": { "type": "string", "maxLength": 200 },
+        "finaleExtraMessage": { "type": "string", "maxLength": 5000 },
+        "finaleLinks": { "type": "array" },
+        "finaleQrImages": { "type": "array" },
+        "marioPlayerUrl": { "type": "string", "maxLength": 500 },
+        "catEasterEggNote": { "type": "string", "maxLength": 800 },
+        "telegramEnabled": { "type": "boolean" },
+        "telegramChatId": { "type": "string", "maxLength": 64 },
+        "telegramEndpointUrl": { "type": "string", "maxLength": 300 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "game1FullLine",
+        "game2LoreHint",
+        "game3ClueWords",
+        "game3ClueDescs",
+        "game3EndHint",
+        "game5Bottom",
+        "game5Middle",
+        "game5Top",
+        "finalePromptQuestion",
+        "finaleExtraMessage",
+        "finaleLinks",
+        "finaleQrImages",
+        "marioPlayerUrl",
+        "catEasterEggNote",
+        "telegramEnabled",
+        "telegramChatId",
+        "telegramEndpointUrl",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "ArcadeStats": {
+      "title": "ArcadeStats",
+      "description": "Global arcade high score shared across sessions.",
+      "type": "object",
+      "properties": {
+        "highScore": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["highScore", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized developer admin marker.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/GlobalConfig" },
+      "description": "Global promposal configuration document ('global'). Publicly readable, admin-writable."
+    },
+    "/arcade_stats/{statId}": {
+      "schema": { "$ref": "#/entities/ArcadeStats" },
+      "description": "Global arcade high score document ('global'). Publicly readable, strictly-increasing updates."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin user roster."
+    }
+  }
+}
